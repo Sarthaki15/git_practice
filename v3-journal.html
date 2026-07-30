@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Kiln Log — Mira Voss</title>
+<style>
+  :root{
+    --bg:#161311;
+    --ink:#ece6da;
+    --amber:#d69a4b;
+    --line:rgba(236,230,218,0.12);
+    --serif:'Iowan Old Style','Palatino Linotype',Georgia,serif;
+    --sans:'Helvetica Neue',Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg); color:var(--ink); font-family:var(--serif); line-height:1.7;}
+
+  header{
+    padding:2.2rem 5vw; display:flex; justify-content:space-between; align-items:center;
+    border-bottom:1px solid var(--line);
+  }
+  .title{font-size:1.3rem; letter-spacing:0.02em;}
+  .title em{color:var(--amber); font-style:normal;}
+  nav a{color:var(--ink); text-decoration:none; margin-left:1.8rem; font-family:var(--sans); font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase; opacity:0.75;}
+  nav a:hover{opacity:1; color:var(--amber);}
+
+  .layout{
+    display:grid; grid-template-columns:1fr 260px; gap:4rem;
+    max-width:76rem; margin:0 auto; padding:5vh 5vw;
+  }
+
+  article + article{margin-top:5rem; padding-top:5rem; border-top:1px solid var(--line);}
+  .meta-row{
+    font-family:var(--sans); font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--amber); margin-bottom:0.8rem;
+  }
+  article h2{font-size:1.9rem; font-weight:400; margin-bottom:1rem;}
+  article p{margin-bottom:1.1rem; color:rgba(236,230,218,0.88); max-width:38rem;}
+  article .drop{
+    float:left; font-size:3.4rem; line-height:0.8; padding:0.1rem 0.5rem 0 0; color:var(--amber);
+  }
+
+  aside{font-family:var(--sans);}
+  aside h3{font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:rgba(236,230,218,0.5); margin-bottom:1rem;}
+  .toc{list-style:none; margin-bottom:2.5rem;}
+  .toc li{margin-bottom:0.7rem;}
+  .toc a{color:var(--ink); text-decoration:none; font-size:0.9rem; opacity:0.85;}
+  .toc a:hover{color:var(--amber);}
+  .tag-cloud{display:flex; flex-wrap:wrap; gap:0.5rem;}
+  .tag{
+    border:1px solid var(--line); padding:0.3rem 0.7rem; font-size:0.75rem; border-radius:2px; opacity:0.8;
+  }
+
+  footer{
+    border-top:1px solid var(--line); padding:3rem 5vw; font-family:var(--sans);
+    font-size:0.8rem; color:rgba(236,230,218,0.5); text-align:center;
+  }
+
+  @media(max-width:800px){
+    .layout{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title">The Kiln Log <em>— notes from the studio</em></div>
+  <nav>
+    <a href="#">Archive</a>
+    <a href="#">About</a>
+    <a href="#">Subscribe</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <main>
+
+    <article id="post-1">
+      <div class="meta-row">July 24, 2026 · Firing Notes</div>
+      <h2>What a reduction firing actually does to a glaze</h2>
+      <p><span class="drop">M</span>ost of what people call "kiln magic" is chemistry with a bad reputation. When I starve the kiln of oxygen during a reduction firing, the flames pull oxygen out of the metal oxides in the glaze itself — iron turns from a rusty orange to a deep celadon green, copper flips from green to blood red.</p>
+      <p>It's controllable, but only barely. Ten minutes too long in heavy reduction and a glaze that should be a soft grey comes out nearly black. I've learned to trust the peepholes over the thermocouple readout.</p>
+      <p>This week's batch went eleven minutes into reduction at cone 9, longer than usual, chasing a specific iron-red I've been after since spring. Photos of the results go up Thursday.</p>
+    </article>
+
+    <article id="post-2">
+      <div class="meta-row">July 15, 2026 · Process</div>
+      <h2>Centering clay is 80% of throwing, and nobody tells you that</h2>
+      <p>Every beginner in my Saturday class asks the same question in their second hour: why does the bowl keep going lopsided? The answer is almost always the same — the clay was never truly centered before they started pulling walls.</p>
+      <p>Centering isn't glamorous. It's two minutes of quiet pressure, hands braced against your knees, watching for the faintest wobble at the rim. But a poorly centered lump will punish every decision made after it, no matter how good the pulling technique is.</p>
+      <p>I still center every piece the same way I was taught in Shigaraki: elbows locked to the hips, not the wheel. It stops the shake.</p>
+    </article>
+
+    <article id="post-3">
+      <div class="meta-row">July 2, 2026 · Materials</div>
+      <h2>Where the ash in my glazes actually comes from</h2>
+      <p>The wood ash I use isn't bought — it's collected from a neighbor's outdoor bread oven, sieved twice, and left to leach in rainwater for a week before it goes anywhere near a glaze bucket. Unwashed ash is caustic enough to burn skin.</p>
+      <p>Ash glazes are unpredictable by nature, since the mineral content shifts with whatever wood was burned that season. Oak ash this spring gave me a glassier surface than the usual fruitwood mix, which is part of why no two seasons of pots look quite alike.</p>
+    </article>
+
+  </main>
+
+  <aside>
+    <h3>In this issue</h3>
+    <ul class="toc">
+      <li><a href="#post-1">What reduction firing does</a></li>
+      <li><a href="#post-2">Centering clay, honestly</a></li>
+      <li><a href="#post-3">Where the ash comes from</a></li>
+    </ul>
+    <h3>Tags</h3>
+    <div class="tag-cloud">
+      <span class="tag">firing</span>
+      <span class="tag">glazes</span>
+      <span class="tag">wheel work</span>
+      <span class="tag">materials</span>
+      <span class="tag">teaching</span>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  Published from a wood-fired studio in the hills. New entries most weeks.
+</footer>
+
+</body>
+</html>
