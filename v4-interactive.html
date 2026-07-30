@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mira Voss — The Studio</title>
+<style>
+  :root{
+    --clay:#b5502e;
+    --charcoal:#211c19;
+    --chalk:#f2ede3;
+    --sans:'Helvetica Neue',Arial,sans-serif;
+    --serif:Georgia,serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--charcoal); color:var(--chalk); font-family:var(--sans); overflow-x:hidden;}
+
+  .progress{
+    position:fixed; top:0; left:0; height:3px; background:var(--clay); z-index:100; width:0%;
+    transition:width 0.1s linear;
+  }
+
+  nav{
+    position:fixed; top:0; width:100%; padding:1.5rem 5vw; display:flex; justify-content:space-between;
+    z-index:50; mix-blend-mode:difference;
+  }
+  nav .brand{font-weight:700; letter-spacing:0.02em;}
+  nav a{color:var(--chalk); text-decoration:none; margin-left:2rem; font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase;}
+
+  .hero{
+    height:100vh; display:flex; flex-direction:column; justify-content:center; padding:0 5vw;
+    position:relative;
+  }
+  .hero h1{
+    font-family:var(--serif); font-weight:400; font-size:clamp(3rem,9vw,7rem); line-height:0.95;
+  }
+  .hero .clay-word{color:var(--clay); font-style:italic;}
+  .hero p{margin-top:1.5rem; max-width:30rem; opacity:0.75; font-size:1.05rem;}
+  .scroll-cue{
+    position:absolute; bottom:3rem; left:5vw; font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; opacity:0.5;
+    animation:bob 2s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+
+  .process{padding:14vh 5vw;}
+  .process-head{max-width:36rem; margin-bottom:8vh;}
+  .process-head h2{font-family:var(--serif); font-size:2.4rem; font-weight:400;}
+  .process-head p{opacity:0.7; margin-top:0.8rem;}
+
+  .stage{
+    display:grid; grid-template-columns:80px 1fr; gap:2rem; align-items:start;
+    padding:4vh 0; border-top:1px solid rgba(242,237,227,0.12);
+    opacity:0; transform:translateY(30px); transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .stage.visible{opacity:1; transform:translateY(0);}
+  .stage .num{font-family:var(--serif); font-size:2rem; color:var(--clay);}
+  .stage h3{font-size:1.3rem; margin-bottom:0.5rem;}
+  .stage p{opacity:0.72; max-width:34rem; font-size:0.95rem;}
+
+  .booking{
+    padding:14vh 5vw; background:var(--chalk); color:var(--charcoal);
+  }
+  .booking-head{max-width:36rem; margin-bottom:5vh;}
+  .booking-head h2{font-family:var(--serif); font-size:2.2rem; font-weight:400;}
+  .booking-head p{opacity:0.7; margin-top:0.6rem;}
+
+  .slots{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:1rem; margin-bottom:2.5rem;}
+  .slot{
+    border:1.5px solid var(--charcoal); padding:1.2rem 1rem; cursor:pointer; text-align:center;
+    transition:all 0.15s ease;
+  }
+  .slot.taken{opacity:0.3; cursor:not-allowed; text-decoration:line-through;}
+  .slot.selected{background:var(--clay); border-color:var(--clay); color:#fff;}
+  .slot .day{font-weight:700; font-size:0.95rem;}
+  .slot .time{font-size:0.8rem; opacity:0.7; margin-top:0.2rem;}
+
+  .booking-form{
+    display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-end;
+  }
+  .booking-form input{
+    padding:0.8rem; border:1.5px solid var(--charcoal); background:none; font-family:var(--sans); font-size:0.9rem; flex:1; min-width:180px;
+  }
+  .booking-form button{
+    padding:0.85rem 1.8rem; background:var(--charcoal); color:var(--chalk); border:none; font-weight:700;
+    letter-spacing:0.05em; text-transform:uppercase; font-size:0.8rem; cursor:pointer;
+  }
+  .booking-form button:hover{background:var(--clay);}
+  .confirm-msg{margin-top:1rem; font-size:0.9rem; display:none;}
+  .confirm-msg.show{display:block;}
+
+  footer{padding:4vh 5vw; text-align:center; font-size:0.8rem; opacity:0.5;}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<nav>
+  <div class="brand">MIRA VOSS</div>
+  <div>
+    <a href="#process">Process</a>
+    <a href="#booking">Book a Wheel</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>Clay, thrown<br>with <span class="clay-word">intention</span>.</h1>
+  <p>A working studio in the hills where every piece is centered, pulled, and fired by hand — and where Saturday mornings are open to anyone willing to get their hands dirty.</p>
+  <div class="scroll-cue">Scroll to see how ↓</div>
+</section>
+
+<section class="process" id="process">
+  <div class="process-head">
+    <h2>From lump to vessel</h2>
+    <p>Four stages, none of them skippable, none of them fast.</p>
+  </div>
+
+  <div class="stage" data-i="1">
+    <div class="num">01</div>
+    <div><h3>Wedging</h3><p>Air pockets in raw clay explode in the kiln, so every lump gets kneaded by hand for several minutes before it ever touches the wheel — pushing out bubbles and aligning the clay's particles into a consistent, workable body.</p></div>
+  </div>
+  <div class="stage" data-i="2">
+    <div class="num">02</div>
+    <div><h3>Centering &amp; Throwing</h3><p>The clay is forced dead-center on the spinning wheel, then opened and pulled upward in slow, deliberate passes. Rush this stage and the walls come out uneven, thick on one side and paper-thin on the other.</p></div>
+  </div>
+  <div class="stage" data-i="3">
+    <div class="num">03</div>
+    <div><h3>Trimming &amp; Bisque Firing</h3><p>Once leather-hard, the piece is trimmed on the wheel to refine its foot and profile, then loaded into the kiln for a first firing at a lower temperature — hardening the clay enough to handle glazing.</p></div>
+  </div>
+  <div class="stage" data-i="4">
+    <div class="num">04</div>
+    <div><h3>Glazing &amp; Final Firing</h3><p>Glaze is mixed by hand and applied in careful layers, then the piece goes back into the kiln for a final firing at cone 9–10, where the glaze melts into glass and the true color reveals itself.</p></div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="booking-head">
+    <h2>Book a Saturday wheel session</h2>
+    <p>Two-hour beginner sessions, small groups, all materials included. Pick an open slot below.</p>
+  </div>
+
+  <div class="slots" id="slots"></div>
+
+  <div class="booking-form">
+    <input type="text" id="nameInput" placeholder="Your name">
+    <input type="email" id="emailInput" placeholder="Email">
+    <button onclick="confirmBooking()">Reserve Slot</button>
+  </div>
+  <div class="confirm-msg" id="confirmMsg"></div>
+</section>
+
+<footer>&copy; 2026 Mira Voss Studio — Saturday sessions rain or shine.</footer>
+
+<script>
+// progress bar
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  document.getElementById('progress').style.width = pct + '%';
+});
+
+// scroll-reveal stages
+const stages = document.querySelectorAll('.stage');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.2});
+stages.forEach(s => io.observe(s));
+
+// booking slots
+const slotData = [
+  {day:"Sat Aug 8", time:"10am – 12pm", taken:false},
+  {day:"Sat Aug 8", time:"2pm – 4pm", taken:true},
+  {day:"Sat Aug 15", time:"10am – 12pm", taken:false},
+  {day:"Sat Aug 15", time:"2pm – 4pm", taken:false},
+  {day:"Sat Aug 22", time:"10am – 12pm", taken:true},
+  {day:"Sat Aug 22", time:"2pm – 4pm", taken:false},
+];
+let selectedSlot = null;
+const slotsEl = document.getElementById('slots');
+slotData.forEach((s, i) => {
+  const el = document.createElement('div');
+  el.className = 'slot' + (s.taken ? ' taken' : '');
+  el.innerHTML = `<div class="day">${s.day}</div><div class="time">${s.time}</div>`;
+  if(!s.taken){
+    el.onclick = () => {
+      document.querySelectorAll('.slot').forEach(x => x.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedSlot = s;
+    };
+  }
+  slotsEl.appendChild(el);
+});
+
+function confirmBooking(){
+  const name = document.getElementById('nameInput').value.trim();
+  const email = document.getElementById('emailInput').value.trim();
+  const msg = document.getElementById('confirmMsg');
+  if(!selectedSlot){ msg.textContent = 'Pick an open slot first.'; msg.classList.add('show'); return; }
+  if(!name || !email){ msg.textContent = 'Enter your name and email to reserve.'; msg.classList.add('show'); return; }
+  msg.textContent = `Reserved: ${selectedSlot.day}, ${selectedSlot.time} for ${name}. A confirmation would be sent to ${email}.`;
+  msg.classList.add('show');
+}
+</script>
+
+</body>
+</html>
